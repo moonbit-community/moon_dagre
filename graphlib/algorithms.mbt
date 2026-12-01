@@ -27,7 +27,7 @@ fn dfs_component(
   if visited.contains(v) {
     return
   }
-  visited.add(v)
+  visited.insert(v)
   component.push(v)
   for w in g.neighbors(v) {
     dfs_component(g, w, visited, component)
@@ -86,7 +86,7 @@ fn strongconnect(
   lowlinks.set(v, index.value)
   index.value = index.value + 1
   stack.push(v)
-  on_stack.add(v)
+  on_stack.insert(v)
   for w in g.successors(v) {
     if !indices.contains(w) {
       strongconnect(g, w, index, stack, on_stack, indices, lowlinks, result)
@@ -138,7 +138,7 @@ fn preorder_dfs(
   if visited.contains(v) {
     return
   }
-  visited.add(v)
+  visited.insert(v)
   order.push(v)
   let neighbors = if g.is_directed() { g.successors(v) } else { g.neighbors(v) }
   for w in neighbors {
@@ -166,7 +166,7 @@ fn postorder_dfs(
   if visited.contains(v) {
     return
   }
-  visited.add(v)
+  visited.insert(v)
   let neighbors = if g.is_directed() { g.successors(v) } else { g.neighbors(v) }
   for w in neighbors {
     postorder_dfs(g, w, visited, order)

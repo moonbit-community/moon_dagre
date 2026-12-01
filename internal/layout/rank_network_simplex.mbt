@@ -116,7 +116,7 @@ fn rank_network_simplex_dfs_assign_low_lim(
 ) -> Int32 {
   let low = next_lim
   let label = tree.node(v)
-  visited.add(v)
+  visited.insert(v)
   let mut cursor = next_lim
   for w in tree.neighbors(v) {
     if !visited.contains(w) {

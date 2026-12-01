@@ -114,7 +114,7 @@ pub fn Graph::set_node(self : Graph, v : String, label? : Attrs) -> Unit {
   if !self.nodes.contains(v) {
     self.nodes.set(v, node_label)
     if !self.node_seen.contains(v) {
-      self.node_seen.add(v)
+      self.node_seen.insert(v)
       self.node_index.set(v, self.node_order.length())
       self.node_order.push(v)
     }
@@ -270,7 +270,7 @@ pub fn Graph::set_edge(
   let record : EdgeRecord = { obj: normalized, label: edge_label, }
   let key = edge_key(normalized.v, normalized.w, normalized.name)
   if !self.edge_seen.contains(key) {
-    self.edge_seen.add(key)
+    self.edge_seen.insert(key)
     self.edge_order.push(key)
   }
   self.edges.set(key, record)
@@ -284,7 +284,7 @@ fn graph_parent_reaches(graph : Graph, start : String, target : String) -> Bool 
     if node == target || visited.contains(node) {
       return true
     }
-    visited.add(node)
+    visited.insert(node)
     current = graph.parent_by_node.get(node)
   }
   false
@@ -484,7 +484,7 @@ pub fn Graph::neighbors(self : Graph, v : String) -> Array[String] {
   for e in self.node_edges(v) {
     let other = if e.v == v { e.w } else { e.v }
     if !seen.contains(other) {
-      seen.add(other)
+      seen.insert(other)
       out.push(other)
     }
   }
@@ -554,13 +554,13 @@ pub fn Graph::remove_node(self : Graph, v : String) -> Unit {
 fn add_child(graph : Graph, parent : String, child : String) -> Unit {
   if graph.children_by_node.get(parent) is Some(children) {
     if !children.contains(child) {
-      children.add(child)
+      children.insert(child)
       graph.child_seq = graph.child_seq + 1
       graph.child_add_index.set(child, graph.child_seq)
     }
   } else {
     let children = Set([])
-    children.add(child)
+    children.insert(child)
     graph.children_by_node.set(parent, children)
     graph.child_seq = graph.child_seq + 1
     graph.child_add_index.set(child, graph.child_seq)
@@ -612,7 +612,7 @@ fn unique_nodes(nodes : Array[String]) -> Array[String] {
   let out = []
   for v in nodes {
     if !seen.contains(v) {
-      seen.add(v)
+      seen.insert(v)
       out.push(v)
     }
   }
