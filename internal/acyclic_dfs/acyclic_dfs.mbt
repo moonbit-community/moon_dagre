@@ -9,7 +9,13 @@ pub(all) struct DfsEdge {
 ///|
 #deprecated
 #doc(hidden)
-pub extend DfsEdge with Compare::{op_lt, op_le, op_ge, compare, op_gt}
+pub extend DfsEdge with Compare::{
+  lt as op_lt,
+  le as op_le,
+  ge as op_ge,
+  compare,
+  gt as op_gt,
+}
 
 ///|
 #deprecated
