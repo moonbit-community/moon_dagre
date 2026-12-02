@@ -248,10 +248,10 @@ fn position_bk_add_conflict(
     rhs = tmp
   }
   if conflicts.get(lhs) is Some(conflicts_v) {
-    conflicts_v.add(rhs)
+    conflicts_v.insert(rhs)
   } else {
     let conflicts_v = Set([])
-    conflicts_v.add(rhs)
+    conflicts_v.insert(rhs)
     conflicts.set(lhs, conflicts_v)
   }
 }
@@ -592,10 +592,10 @@ fn position_bk_assign_conflicts(
 ) -> Unit {
   source.each((v, ws) => {
     if target.get(v) is Some(target_ws) {
-      ws.each(w => target_ws.add(w))
+      ws.each(w => target_ws.insert(w))
     } else {
       let merged = Set([])
-      ws.each(w => merged.add(w))
+      ws.each(w => merged.insert(w))
       target.set(v, merged)
     }
   })

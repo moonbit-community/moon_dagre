@@ -17,7 +17,7 @@ fn order_init_order(g : Graph) -> Array[Array[String]] {
     if visited.contains(v) {
       return
     }
-    visited.add(v)
+    visited.insert(v)
     let node = g.node(v)
     let rank = node.get_int_or("rank", 0)
     layers[rank].push(v)

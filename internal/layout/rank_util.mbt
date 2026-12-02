@@ -6,7 +6,7 @@ fn rank_longest_path(g : Graph) -> Unit {
     if visited.contains(v) {
       label.get_int_or("rank", 0)
     } else {
-      visited.add(v)
+      visited.insert(v)
       let mut rank = 0
       let out_edges = g.out_edges(v)
       if !out_edges.is_empty() {
